@@ -1,3 +1,18 @@
+const btnPaper = document.querySelector("#btn-paper");
+const btnRock = document.querySelector("#btn-rock");
+const btnScissors = document.querySelector("#btn-scissors");
+const playerChoise = document.querySelector("#playerChoise");
+const computer_Choise = document.querySelector("#computerChoise");
+const resault = document.querySelector("#resault");
+const round = document.querySelector("#round");
+const finalRes = document.querySelector("#finalRes");
+const restart = document.querySelector("#restart");
+
+btnPaper.addEventListener("click", () => playRound("paper"));
+btnRock.addEventListener("click", () => playRound("rock"));
+btnScissors.addEventListener("click", () => playRound("scissors"));
+// restart.addEventListener("click", playRound);
+
 function getComputerChoice() {
   array = ["rock", "paper", "scissors"];
   for (let i = 0; i < array.length; i++) {
@@ -6,81 +21,41 @@ function getComputerChoice() {
   }
 }
 
-function getHumanChoice() {
-  let userChoice = prompt("Enter your choice (rock, paper, or scissors): ");
+let humanScore = 0;
+let computerScore = 0;
+let roundCount = 0;
+function playRound(humanChoice) {
+  if (roundCount >= 5) return;
 
-  if (userChoice === "rock") {
-    return "rock";
-  } else if (userChoice === "paper") {
-    return "paper";
-  } else if (userChoice === "scissors") {
-    return "scissors";
+  const computerChoice = getComputerChoice();
+  roundCount++;
+
+  playerChoise.textContent = `player choice: ${humanChoice}`;
+  computer_Choise.textContent = `computer choice: ${computerChoice}`;
+  round.textContent = `ROUND: ${roundCount}`;
+
+  if (humanChoice === computerChoice) {
+    resault.textContent = `it's a tie round`;
+  } else if (
+    (humanChoice == "rock" && computerChoice == "scissors") ||
+    (humanChoice == "paper" && computerChoice == "rock") ||
+    (humanChoice == "scissors" && computerChoice == "paper")
+  ) {
+    resault.textContent = `You win! ${humanChoice} beats ${computerChoice}`;
+    humanScore++;
+  } else {
+    resault.textContent = `computer WIN!`;
+    computerScore++;
   }
-}
 
-function playGame() {
-  let humanScore = 0;
-  let computerScore = 0;
-
-  function playRound(humanChoice, computerChoice) {
-    let choice = humanChoice.toLowerCase();
-
-    if (humanChoice === computerChoice) {
-      console.log("it's a tie round");
-    } else if (
-      (humanChoice == "rock" && computerChoice == "scissors") ||
-      (humanChoice == "paper" && computerChoice == "rock") ||
-      (humanChoice == "scissors" && computerChoice == "paper")
-    ) {
-      console.log(`You win!${humanChoice} beats ${computerChoice}`);
-      humanScore++;
+  // outside the if/else so it runs every round
+  if (roundCount === 5) {
+    if (humanScore > computerScore) {
+      finalRes.textContent = `you win the game! ${humanScore} to ${computerScore}`;
+    } else if (computerScore > humanScore) {
+      finalRes.textContent = `computer wins the game! ${computerScore} to ${humanScore}`;
     } else {
-      console.log(`computer WIN! `);
-      computerScore++;
+      finalRes.textContent = `its a tie!`;
     }
   }
-  let humanSelection, computerSelection;
-
-  
-  console.log("round - 1");
-  humanSelection = getHumanChoice();
-  computerSelection = getComputerChoice();
-
-  playRound(humanSelection, computerSelection);
-
-  console.log("round - 2");
-  humanSelection = getHumanChoice();
-  computerSelection = getComputerChoice();
-
-  playRound(humanSelection, computerSelection);
-
-  console.log("round - 3");
-  humanSelection = getHumanChoice();
-  computerSelection = getComputerChoice();
-
-  playRound(humanSelection, computerSelection);
-
-  console.log("round - 4");
-  humanSelection = getHumanChoice();
-  computerSelection = getComputerChoice();
-
-  playRound(humanSelection, computerSelection);
-
-  console.log("round - 5");
-  humanSelection = getHumanChoice();
-  computerSelection = getComputerChoice();
-
-  if (humanScore > computerScore) {
-    console.log(
-      `you win! you beat computer with ${humanScore} to ${computerScore}`,
-    );
-  } else if (computerScore > humanScore) {
-    console.log(
-      `computer win! computer beat you with ${humanScore} to ${computerScore}`,
-    );
-  } else {
-    console.log(`its a tie!${humanScore} = ${computerScore} both are equal `);
-  }
 }
-
-playGame();
